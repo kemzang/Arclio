@@ -404,7 +404,18 @@
 				}
 			}
 		},
-		"folder": {"heading": "保存到", "downloads": "下载", "videos": "影片", "desktop": "桌面", "music": "音乐", "documents": "文档", "pictures": "图片", "home": "主目录", "custom": "自定义…", "subfolder": {"toggle": "保存到子文件夹", "placeholder": "例如 lo-fi rips", "invalid": "文件夹名包含无效字符"}},
+		"folder": {
+			"heading": "保存到",
+			"downloads": "下载",
+			"videos": "影片",
+			"desktop": "桌面",
+			"music": "音乐",
+			"documents": "文档",
+			"pictures": "图片",
+			"home": "主目录",
+			"custom": "自定义…",
+			"subfolder": {"toggle": "保存到子文件夹", "placeholder": "例如 lo-fi rips", "invalid": "文件夹名包含无效字符", "autoSorted": "已自动归入“{{folder}}”。开启子文件夹即可自行选择。"}
+		},
 		"output": {
 			"embedChapters": {"label": "嵌入章节", "description": "可在任何现代播放器中导航的章节标记。"},
 			"embedMetadata": {"label": "嵌入元数据", "description": "将标题、艺术家、描述和上传日期写入文件。"},

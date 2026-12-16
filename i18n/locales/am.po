@@ -1905,6 +1905,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "ስዕሎች"
 
+msgctxt "wizard.folder.subfolder.autoSorted"
+msgid "Sorted automatically into “{{folder}}”. Turn on a subfolder to pick your own."
+msgstr "በራስ-ሰር ወደ “{{folder}}” ተደርድሯል። የራስዎን ለመምረጥ ንዑስ አቃፊን ያብሩ።"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "የአቃፊ ስም ልቅ ቁምፊዎች አሉ"

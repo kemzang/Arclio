@@ -1905,6 +1905,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "ピクチャ"
 
+msgctxt "wizard.folder.subfolder.autoSorted"
+msgid "Sorted automatically into “{{folder}}”. Turn on a subfolder to pick your own."
+msgstr "「{{folder}}」に自動で振り分けられます。自分で選ぶにはサブフォルダをオンにしてください。"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "フォルダ名に無効な文字が含まれています"

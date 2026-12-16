@@ -119,6 +119,10 @@ export interface CommonSettings {
 	// this is a random anonymous identifier, not derived from the user. Generated
 	// lazily by SettingsStore on first launch when missing.
 	installId?: string
+	// Set once SettingsStore has moved an install still pointed at the bare OS
+	// Downloads folder into Downloads/Arclio. Main-process only (not patchable
+	// from the renderer) so the move never re-runs over a later deliberate pick.
+	appDownloadFolderMigrated?: boolean
 	uiZoom?: number
 	uiTheme?: UiTheme
 	backdropRenderMode?: BackdropRenderMode

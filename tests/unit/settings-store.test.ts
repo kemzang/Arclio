@@ -245,3 +245,63 @@ describe('settings and recent stores', () => {
 		expect(list[0].error).toEqual({kind: 'botBlock', raw: 'Sign in to confirm'})
 	})
 })
+
+describe('SettingsStore — default download folder moves into the app folder once', () => {
+	const osDownloadsDir = '/home/test/Downloads'
+	const appDefaults = defaultAppSettings('/home/test/Downloads/Arclio')
+
+	async function writeExistingSettings(userData: string, defaultOutputDir: string): Promise<void> {
+		const existing = {...appDefaults, common: {...appDefaults.common, defaultOutputDir}}
+		await fs.writeFile(path.join(userData, 'settings.json'), JSON.stringify(existing), 'utf-8')
+	}
+
+	it('moves an existing install still pointed at the bare OS Downloads folder into Downloads/Arclio', async () => {
+		const userData = await fs.mkdtemp(path.join(os.tmpdir(), 'settings-app-folder-'))
+		await writeExistingSettings(userData, osDownloadsDir)
+
+		const store = new SettingsStore(userData, appDefaults, {osDownloadsDir})
+
+		expect((await store.get()).common.defaultOutputDir).toBe('/home/test/Downloads/Arclio')
+	})
+
+	it('also matches the bare Downloads folder written with a trailing separator', async () => {
+		const userData = await fs.mkdtemp(path.join(os.tmpdir(), 'settings-app-folder-trailing-'))
+		await writeExistingSettings(userData, `${osDownloadsDir}/`)
+
+		const store = new SettingsStore(userData, appDefaults, {osDownloadsDir})
+
+		expect((await store.get()).common.defaultOutputDir).toBe('/home/test/Downloads/Arclio')
+	})
+
+	it('leaves a folder the user chose themselves alone', async () => {
+		const userData = await fs.mkdtemp(path.join(os.tmpdir(), 'settings-app-folder-custom-'))
+		await writeExistingSettings(userData, '/mnt/media/Videos')
+
+		const store = new SettingsStore(userData, appDefaults, {osDownloadsDir})
+
+		expect((await store.get()).common.defaultOutputDir).toBe('/mnt/media/Videos')
+	})
+
+	it('runs only once — a later deliberate pick of the bare Downloads folder survives a restart', async () => {
+		const userData = await fs.mkdtemp(path.join(os.tmpdir(), 'settings-app-folder-once-'))
+		await writeExistingSettings(userData, osDownloadsDir)
+
+		const first = new SettingsStore(userData, appDefaults, {osDownloadsDir})
+		await first.update({common: {defaultOutputDir: osDownloadsDir}})
+
+		const restarted = new SettingsStore(userData, appDefaults, {osDownloadsDir})
+		expect((await restarted.get()).common.defaultOutputDir).toBe(osDownloadsDir)
+	})
+
+	it('keeps the once-only guarantee across a reset to defaults', async () => {
+		const userData = await fs.mkdtemp(path.join(os.tmpdir(), 'settings-app-folder-reset-'))
+		await writeExistingSettings(userData, osDownloadsDir)
+
+		const store = new SettingsStore(userData, appDefaults, {osDownloadsDir})
+		await store.reset()
+		await store.update({common: {defaultOutputDir: osDownloadsDir}})
+
+		const restarted = new SettingsStore(userData, appDefaults, {osDownloadsDir})
+		expect((await restarted.get()).common.defaultOutputDir).toBe(osDownloadsDir)
+	})
+})

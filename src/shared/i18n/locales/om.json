@@ -436,7 +436,7 @@
 			"pictures": "Suuraalee",
 			"home": "Mana",
 			"custom": "Ofiin kaa'i…",
-			"subfolder": {"toggle": "Saab-foldarii keessatti kuusi", "placeholder": "fkn lo-fi rips", "invalid": "Maqaan foldarii mallattoolee sirrii hin qabu"}
+			"subfolder": {"toggle": "Saab-foldarii keessatti kuusi", "placeholder": "fkn lo-fi rips", "invalid": "Maqaan foldarii mallattoolee sirrii hin qabu", "autoSorted": "Ofumaan gara “{{folder}}” tti qindaa’eera. Kan mataa keetii filachuuf kuusaa xiqqaa banaa."}
 		},
 		"output": {
 			"embedChapters": {"label": "Boqonnaa maksi", "description": "Mallattooleen boqonnaa taphataa ammayyaa kamiyyuu keessatti hojjetu."},

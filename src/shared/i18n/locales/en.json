@@ -427,7 +427,7 @@
 			"pictures": "Pictures",
 			"home": "Home",
 			"custom": "Custom…",
-			"subfolder": {"toggle": "Save inside subfolder", "placeholder": "e.g. lo-fi rips", "invalid": "Folder name has invalid characters"}
+			"subfolder": {"toggle": "Save inside subfolder", "placeholder": "e.g. lo-fi rips", "invalid": "Folder name has invalid characters", "autoSorted": "Sorted automatically into “{{folder}}”. Turn on a subfolder to pick your own."}
 		},
 		"output": {
 			"embedChapters": {"label": "Embed chapters", "description": "Chapter markers navigable in any modern player."},

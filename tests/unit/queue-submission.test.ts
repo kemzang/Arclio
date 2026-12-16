@@ -103,8 +103,34 @@ describe('QueueSubmission', () => {
 
 		expect(prepared?.items).toHaveLength(1)
 		expect(prepared?.manifest).toBeUndefined()
-		expect(prepared?.items[0]).toMatchObject({url: 'https://www.youtube.com/watch?v=abc', title: 'Video', outputDir: '/downloads', lane: 'priority', writeM3u: true, job: {kind: 'single-format', formatId: '137+251', subtitles: {languages: ['en'], mode: 'sidecar', format: 'srt', writeAuto: false}}})
+		// Saving into the app's download folder files a hand-picked 1080p video
+		// next to what the Full HD 1080p profile downloads.
+		expect(prepared?.items[0]).toMatchObject({url: 'https://www.youtube.com/watch?v=abc', title: 'Video', outputDir: '/downloads/Full HD 1080p', lane: 'priority', writeM3u: true, job: {kind: 'single-format', formatId: '137+251', subtitles: {languages: ['en'], mode: 'sidecar', format: 'srt', writeAuto: false}}})
 		expect(prepared?.items[0]?.probeInfoJsonRef).toEqual({id: '00000000-0000-4000-8000-000000000001', createdAt: '2026-06-14T00:00:00.000Z', videoId: 'abc'})
+	})
+
+	it('files a hand-picked audio-only download with the Audio only profile', () => {
+		const prepared = prepareManualQueueSubmission(state({selectedVideoFormatId: '', activePreset: 'audio-only'}), 'normal')
+
+		expect(prepared?.items[0]?.outputDir).toBe('/downloads/Audio only')
+	})
+
+	it('files a hand-picked subtitles-only download in its own folder', () => {
+		const prepared = prepareManualQueueSubmission(state({activePreset: 'subtitle-only'}), 'normal')
+
+		expect(prepared?.items[0]?.outputDir).toBe('/downloads/Subtitles only')
+	})
+
+	it('uses the subfolder the user named instead of sorting automatically', () => {
+		const prepared = prepareManualQueueSubmission(state({wizardSubfolderEnabled: true, wizardSubfolderName: 'Lectures'}), 'normal')
+
+		expect(prepared?.items[0]?.outputDir).toBe('/downloads/Lectures')
+	})
+
+	it('saves exactly where the user pointed when that is not the app download folder', () => {
+		const prepared = prepareManualQueueSubmission(state({wizardOutputDir: '/home/user/Music'}), 'normal')
+
+		expect(prepared?.items[0]?.outputDir).toBe('/home/user/Music')
 	})
 
 	it('prepares playlist manual items and a full manifest payload', () => {
@@ -167,7 +193,7 @@ describe('QueueSubmission', () => {
 		const prepared = prepareActiveProfileQueueSubmission(VIDEO_PROBE, state({wizardOutputDir: '/profile-downloads'}), 'normal')
 
 		expect(prepared?.items).toHaveLength(1)
-		expect(prepared?.items[0]).toMatchObject({url: 'https://www.youtube.com/watch?v=abc', title: 'Video', outputDir: '/profile-downloads/Arclio', formatLabel: 'Up to 720p · Native formats · Native audio', job: {kind: 'ranged-format'}})
+		expect(prepared?.items[0]).toMatchObject({url: 'https://www.youtube.com/watch?v=abc', title: 'Video', outputDir: '/profile-downloads/Balanced 720p', formatLabel: 'Up to 720p · Native formats · Native audio', job: {kind: 'ranged-format'}})
 		expect(prepared?.items[0]?.probeInfoJsonRef).toEqual(VIDEO_PROBE.probeInfoJsonRef)
 	})
 
@@ -191,18 +217,18 @@ describe('QueueSubmission', () => {
 	})
 
 	it('uses the default downloads folder and profile subfolder with native separators', () => {
-		const settings = defaultAppSettings('C:\\Users\\User\\Downloads')
+		const settings = defaultAppSettings('C:\\Users\\User\\Downloads\\Arclio')
 		const prepared = prepareActiveProfileQueueSubmission(VIDEO_PROBE, state({settings, wizardOutputDir: ''}), 'normal')
 
-		expect(prepared?.items[0]?.outputDir).toBe('C:\\Users\\User\\Downloads\\Arclio')
+		expect(prepared?.items[0]?.outputDir).toBe('C:\\Users\\User\\Downloads\\Arclio\\Balanced 720p')
 	})
 
 	it('prepares active-profile playlist items and manifest payload', () => {
 		const prepared = prepareActiveProfileQueueSubmission(PLAYLIST_PROBE, state(), 'normal')
 
 		expect(prepared?.items).toHaveLength(2)
-		expect(prepared?.items[0]).toMatchObject({playlistGroupId: expect.any(String), outputDir: '/downloads/Arclio', writeM3u: true})
-		expect(prepared?.manifest).toMatchObject({playlistTitle: 'Playlist', outputDir: '/downloads/Arclio', items: PLAYLIST_ITEMS.map(entry => ({videoId: entry.videoId, title: entry.title, duration: entry.duration}))})
+		expect(prepared?.items[0]).toMatchObject({playlistGroupId: expect.any(String), outputDir: '/downloads/Balanced 720p', writeM3u: true})
+		expect(prepared?.manifest).toMatchObject({playlistTitle: 'Playlist', outputDir: '/downloads/Balanced 720p', items: PLAYLIST_ITEMS.map(entry => ({videoId: entry.videoId, title: entry.title, duration: entry.duration}))})
 	})
 
 	it('prepares subtitles-only active profile jobs', () => {

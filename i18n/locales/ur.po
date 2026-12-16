@@ -1905,6 +1905,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Pictures"
 
+msgctxt "wizard.folder.subfolder.autoSorted"
+msgid "Sorted automatically into “{{folder}}”. Turn on a subfolder to pick your own."
+msgstr "خودکار طور پر «{{folder}}» میں ترتیب دیا گیا۔ اپنا فولڈر چننے کے لیے ذیلی فولڈر آن کریں۔"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "فولڈر کے نام میں غلط حروف ہیں"

@@ -1905,6 +1905,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Imágenes"
 
+msgctxt "wizard.folder.subfolder.autoSorted"
+msgid "Sorted automatically into “{{folder}}”. Turn on a subfolder to pick your own."
+msgstr "Ordenado automáticamente en «{{folder}}». Activa una subcarpeta para elegir la tuya."
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "El nombre tiene caracteres no válidos"

@@ -1905,6 +1905,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "Picha"
 
+msgctxt "wizard.folder.subfolder.autoSorted"
+msgid "Sorted automatically into “{{folder}}”. Turn on a subfolder to pick your own."
+msgstr "Imepangwa kiotomatiki ndani ya “{{folder}}”. Washa folda ndogo ili uchague yako mwenyewe."
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "Jina la saraka lina herufi batili"

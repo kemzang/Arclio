@@ -76,7 +76,7 @@ import {MetadataService} from '@main/services/MetadataService.js'
 import {getLibraryDb, closeLibraryDb} from '@main/db/connection.js'
 import {HiddenWindowTokenProvider} from '@main/token/providers/HiddenWindowTokenProvider.js'
 import {MockTokenProvider} from '@main/token/providers/MockTokenProvider.js'
-import {defaultAppSettings, WINDOW_MIN_WIDTH, WINDOW_MIN_HEIGHT, WINDOW_DEFAULT_WIDTH, WINDOW_DEFAULT_HEIGHT} from '@shared/constants.js'
+import {APP_DOWNLOAD_FOLDER_NAME, defaultAppSettings, WINDOW_MIN_WIDTH, WINDOW_MIN_HEIGHT, WINDOW_DEFAULT_WIDTH, WINDOW_DEFAULT_HEIGHT} from '@shared/constants.js'
 import {readSmokeUrl, runSmokeMode} from '@main/smoke.js'
 import {readRuntimeSmokeEnabled, runRuntimeSmokeMode, exitWithCode} from '@main/runtimeSmoke.js'
 import {cancelQueueBeforeExit, finishShutdown} from '@main/shutdown.js'
@@ -252,8 +252,9 @@ if (hasSingleInstanceLock) {
 			return graphicsPolicyPromise
 		}
 
-		const baseSettings = defaultAppSettings(app.getPath('downloads'))
-		const settingsStore = new SettingsStore(userDataPath, e2eMode.applyAppSettingsDefaults(baseSettings))
+		const osDownloadsDir = app.getPath('downloads')
+		const baseSettings = defaultAppSettings(path.join(osDownloadsDir, APP_DOWNLOAD_FOLDER_NAME))
+		const settingsStore = new SettingsStore(userDataPath, e2eMode.applyAppSettingsDefaults(baseSettings), {osDownloadsDir})
 		let initialSettings = await settingsStore.get()
 		const e2eShouldDisableClipboardWatch = e2eMode.enabled && !e2eMode.allowClipboardWatch && initialSettings.common.clipboardWatchEnabled
 		if (e2eMode.enabled && (e2eShouldDisableClipboardWatch || initialSettings.common.analyticsEnabled !== false)) {

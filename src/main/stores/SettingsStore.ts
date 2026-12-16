@@ -94,6 +94,19 @@ function migrateCookiesMode(common: CommonSettings): CommonSettings {
 	return {...rest, cookiesMode: mode}
 }
 
+function withoutTrailingSeparators(dir: string): string {
+	return dir.length > 1 ? dir.replace(/[/\\]+$/, '') : dir
+}
+
+// Move an install still pointed at the bare OS Downloads folder (the old
+// default) into the app folder the new default points at. Runs once per
+// install: the marker keeps a later deliberate pick of bare Downloads intact.
+function migrateDefaultOutputDirIntoAppFolder(common: CommonSettings, appFolderDefault: string, osDownloadsDir: string | undefined): CommonSettings {
+	if (common.appDownloadFolderMigrated) return common
+	const stillOnOsDownloads = osDownloadsDir !== undefined && withoutTrailingSeparators(common.defaultOutputDir) === withoutTrailingSeparators(osDownloadsDir)
+	return {...common, ...(stillOnOsDownloads ? {defaultOutputDir: appFolderDefault} : {}), appDownloadFolderMigrated: true}
+}
+
 function mergeCommon(base: CommonSettings, patch: Partial<CommonSettings> | undefined): CommonSettings {
 	if (!patch) return base
 	// binaryOverrides is the one nested object inside common — patch fields must
@@ -109,15 +122,22 @@ function deepMerge(base: AppSettings, patch: SettingsPatch, defaults: AppSetting
 	return {common: mergeCommon(base.common, patch.common), single: {...base.single, ...(patch.single ?? {})}, playlist: {...base.playlist, ...(patch.playlist ?? {})}, profiles: {...baseProfiles, ...(patch.profiles ?? {})}}
 }
 
+export interface SettingsStoreOptions {
+	/** The OS Downloads folder; an install still saving there is moved into the app folder once. */
+	osDownloadsDir?: string
+}
+
 export class SettingsStore {
 	// electron-store types are pinned to AppSettings, but the on-disk file may
 	// hold the legacy flat shape until the first read. Cast at the boundary.
 	private readonly store: Store<AppSettings>
 	private readonly defaults: AppSettings
+	private readonly osDownloadsDir: string | undefined
 
-	constructor(userDataPath: string, defaults: AppSettings) {
+	constructor(userDataPath: string, defaults: AppSettings, options: SettingsStoreOptions = {}) {
 		this.store = new Store<AppSettings>({name: 'settings', cwd: userDataPath, defaults, clearInvalidConfig: true})
 		this.defaults = defaults
+		this.osDownloadsDir = options.osDownloadsDir
 		this.maybeMigrate()
 		this.ensureInstallId()
 	}
@@ -140,12 +160,13 @@ export class SettingsStore {
 		const profileSource = baseline.profiles ?? this.defaults.profiles
 		const profiles = profileSource.overrides === undefined ? {...profileSource, overrides: []} : profileSource
 		const withDefaults: AppSettings = {...baseline, profiles}
-		const cookiesMigrated: AppSettings = {...withDefaults, common: migrateCookiesMode(withDefaults.common)}
-		if (!isLegacy && cookiesMigrated.common === withDefaults.common && withDefaults.profiles === baseline.profiles) return
+		const migratedCommon = migrateDefaultOutputDirIntoAppFolder(migrateCookiesMode(withDefaults.common), this.defaults.common.defaultOutputDir, this.osDownloadsDir)
+		const migrated: AppSettings = {...withDefaults, common: migratedCommon}
+		if (!isLegacy && migratedCommon === withDefaults.common && withDefaults.profiles === baseline.profiles) return
 		// Replace the entire on-disk shape with the migrated one. Wiping any
 		// legacy flat keys first prevents both shapes from coexisting on disk.
 		this.store.clear()
-		this.store.set(cookiesMigrated)
+		this.store.set(migrated)
 	}
 
 	async get(): Promise<AppSettings> {
@@ -177,8 +198,8 @@ export class SettingsStore {
 	 * merely reset its preferences.
 	 */
 	async reset(): Promise<AppSettings> {
-		const {installId, firstRunCompleted, launchCount, lastReleaseNotesVersionShown} = this.store.store.common
-		const restored: AppSettings = {...this.defaults, common: {...this.defaults.common, installId, firstRunCompleted, launchCount, lastReleaseNotesVersionShown}}
+		const {installId, firstRunCompleted, launchCount, lastReleaseNotesVersionShown, appDownloadFolderMigrated} = this.store.store.common
+		const restored: AppSettings = {...this.defaults, common: {...this.defaults.common, installId, firstRunCompleted, launchCount, lastReleaseNotesVersionShown, appDownloadFolderMigrated}}
 		this.store.clear()
 		this.store.set(restored)
 		await Promise.resolve()

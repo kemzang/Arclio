@@ -3,13 +3,14 @@ import {useTranslation} from 'react-i18next'
 import {useAppStore} from '../../store/useAppStore.js'
 import {Button} from '../ui/button.js'
 import {WizardFooter} from './WizardFooter.js'
-import {Field, FieldError, FieldGroup, FieldLabel} from '../ui/field.js'
+import {Field, FieldDescription, FieldError, FieldGroup, FieldLabel} from '../ui/field.js'
 import {Switch} from '../ui/switch.js'
 import {Input} from '../ui/input.js'
 import {ToggleGroup, ToggleGroupItem} from '../ui/toggle-group.js'
 import {cn, formatHomeRelativePath} from '@renderer/lib/utils.js'
 import {isValidSubfolder} from '@renderer/lib/path.js'
 import {VideoSummaryCard} from '../shared/VideoSummaryCard.js'
+import {autoSortSubfolder} from '../../store/wizard/singleDir.js'
 
 interface Location {
 	id: string
@@ -37,7 +38,10 @@ function LocationOption({loc, path, full}: {loc: Location; path: string | null; 
 
 export function StepFolderConfirm(): ReactNode {
 	const {t} = useTranslation()
-	const {wizardOutputDir, wizardThumbnail, wizardTitle, wizardDuration, wizardWebpageUrl, commonPaths, advance, back, setWizardOutputDir, wizardSubfolderEnabled, wizardSubfolderName, setWizardSubfolderEnabled, setWizardSubfolderName} = useAppStore()
+	const state = useAppStore()
+	const {wizardOutputDir, wizardThumbnail, wizardTitle, wizardDuration, wizardWebpageUrl, commonPaths, advance, back, setWizardOutputDir, wizardSubfolderEnabled, wizardSubfolderName, setWizardSubfolderEnabled, setWizardSubfolderName} = state
+	// Only a single download is auto-sorted; playlists and batches keep their own folder rules.
+	const autoFolder = state.wizardMode === 'single' ? autoSortSubfolder(state) : null
 
 	const {presets, custom, locations} = useMemo(() => {
 		const presets: Location[] = (
@@ -115,6 +119,11 @@ export function StepFolderConfirm(): ReactNode {
 					className="ms-[42px] w-[calc(100%-42px)]"
 				/>
 				{wizardSubfolderEnabled && wizardSubfolderName.trim() !== '' && !isValidSubfolder(wizardSubfolderName) ? <FieldError className="ms-[42px] text-[12px]">{t('wizard.folder.subfolder.invalid')}</FieldError> : null}
+				{autoFolder ? (
+					<FieldDescription className="ms-[42px] text-[12px]" data-testid="folder-auto-sorted">
+						{t('wizard.folder.subfolder.autoSorted', {folder: autoFolder})}
+					</FieldDescription>
+				) : null}
 			</FieldGroup>
 
 			<WizardFooter>

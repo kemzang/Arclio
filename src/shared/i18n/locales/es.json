@@ -436,7 +436,7 @@
 			"pictures": "Imágenes",
 			"home": "Carpeta personal",
 			"custom": "Personalizado…",
-			"subfolder": {"toggle": "Guardar en subcarpeta", "placeholder": "p. ej. lo-fi rips", "invalid": "El nombre tiene caracteres no válidos"}
+			"subfolder": {"toggle": "Guardar en subcarpeta", "placeholder": "p. ej. lo-fi rips", "invalid": "El nombre tiene caracteres no válidos", "autoSorted": "Ordenado automáticamente en «{{folder}}». Activa una subcarpeta para elegir la tuya."}
 		},
 		"output": {
 			"embedChapters": {"label": "Incrustar capítulos", "description": "Marcadores de capítulo navegables en cualquier reproductor moderno."},

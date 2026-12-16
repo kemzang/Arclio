@@ -404,7 +404,18 @@
 				}
 			}
 		},
-		"folder": {"heading": "አስቀምጥ ወደ", "downloads": "ዳውንሎዶች", "videos": "ፊልሞች", "desktop": "ዴስክቶፕ", "music": "ሙዚቃ", "documents": "ሰነዶች", "pictures": "ስዕሎች", "home": "መነሻ", "custom": "ብጁ…", "subfolder": {"toggle": "ውስጥ ንዑስ አቃፊ አስቀምጥ", "placeholder": "ለምሳሌ lo-fi ቅጂዎች", "invalid": "የአቃፊ ስም ልቅ ቁምፊዎች አሉ"}},
+		"folder": {
+			"heading": "አስቀምጥ ወደ",
+			"downloads": "ዳውንሎዶች",
+			"videos": "ፊልሞች",
+			"desktop": "ዴስክቶፕ",
+			"music": "ሙዚቃ",
+			"documents": "ሰነዶች",
+			"pictures": "ስዕሎች",
+			"home": "መነሻ",
+			"custom": "ብጁ…",
+			"subfolder": {"toggle": "ውስጥ ንዑስ አቃፊ አስቀምጥ", "placeholder": "ለምሳሌ lo-fi ቅጂዎች", "invalid": "የአቃፊ ስም ልቅ ቁምፊዎች አሉ", "autoSorted": "በራስ-ሰር ወደ “{{folder}}” ተደርድሯል። የራስዎን ለመምረጥ ንዑስ አቃፊን ያብሩ።"}
+		},
 		"output": {
 			"embedChapters": {"label": "ምዕራፎች ክተት", "description": "ምዕራፍ ምልክቶች በማናቸውም ዘመናዊ ተጫዋች ሊሰሩ ይችላሉ።"},
 			"embedMetadata": {"label": "ሜታዳታ ክተት", "description": "ርዕስ፣ አርቲስት፣ መግለጫ እና የቀን ቀን ወደ ፋይሉ ይፃፋሉ።"},

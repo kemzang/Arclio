@@ -7,12 +7,12 @@ import {prepareJob} from '@shared/prepareJob.js'
 import {QUEUE_STATUS} from '@shared/schemas.js'
 import {sanitizeJobOptions} from '@shared/sanitizeJobOptions.js'
 import {playlistBaseDir} from '@shared/subfolder.js'
-import {effectiveOutputDir} from '@renderer/lib/path.js'
 import i18next from 'i18next'
 import type {AppState} from '../types.js'
 import {buildAudioConvertPayload, buildFormatId, buildFormatLabel, generateId, resolveVideoResolution} from '../helpers.js'
 import {resolveOutputContainer} from './resolveContainer.js'
 import {resolvePlaylistDir} from './playlistDir.js'
+import {resolveSingleDownloadDir} from './singleDir.js'
 import {playlistOutputTemplate, singleOutputTemplate} from './outputTemplates.js'
 import {playlistTitleFallback} from './playlistTitle.js'
 
@@ -29,10 +29,9 @@ export interface PreparedQueueSubmission {
 }
 
 function buildSingleQueueItemFromState(state: AppState, lane: QueueLane): QueueItem | null {
-	const {wizardUrl, wizardTitle, wizardThumbnail, wizardOutputDir} = state
-	const {wizardSubfolderEnabled, wizardSubfolderName} = state
+	const {wizardUrl, wizardTitle, wizardThumbnail} = state
 	const {selectedVideoFormatId, audioSelection, activePreset, wizardFormats} = state
-	const outputDir = effectiveOutputDir(wizardOutputDir, wizardSubfolderEnabled, wizardSubfolderName)
+	const outputDir = resolveSingleDownloadDir(state)
 
 	const audioFormats = wizardFormats.filter(f => f.isAudioOnly)
 	const videoResolution = resolveVideoResolution(selectedVideoFormatId, wizardFormats, 'audio-only')

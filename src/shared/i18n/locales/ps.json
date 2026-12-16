@@ -436,7 +436,7 @@
 			"pictures": "انځورونه",
 			"home": "کور",
 			"custom": "دودیز…",
-			"subfolder": {"toggle": "فرعي فولډر کې خوندي کړه", "placeholder": "مثلاً lo-fi rips", "invalid": "د فولډر نوم کې غلط حروف شتون لري"}
+			"subfolder": {"toggle": "فرعي فولډر کې خوندي کړه", "placeholder": "مثلاً lo-fi rips", "invalid": "د فولډر نوم کې غلط حروف شتون لري", "autoSorted": "په اوتومات ډول په «{{folder}}» کې ترتیب شو. د خپل انتخاب لپاره فرعي فولډر فعال کړئ."}
 		},
 		"output": {
 			"embedChapters": {"label": "فصلونه ځای پر ځای کړه", "description": "د هر عصري پلیر کې د ناوي وړ فصل نښانکیان."},

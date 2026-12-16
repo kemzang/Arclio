@@ -436,7 +436,7 @@
 			"pictures": "Pictures",
 			"home": "Home",
 			"custom": "حسب ضرورت…",
-			"subfolder": {"toggle": "سب فولڈر میں محفوظ کریں", "placeholder": "مثلاً lo-fi rips", "invalid": "فولڈر کے نام میں غلط حروف ہیں"}
+			"subfolder": {"toggle": "سب فولڈر میں محفوظ کریں", "placeholder": "مثلاً lo-fi rips", "invalid": "فولڈر کے نام میں غلط حروف ہیں", "autoSorted": "خودکار طور پر «{{folder}}» میں ترتیب دیا گیا۔ اپنا فولڈر چننے کے لیے ذیلی فولڈر آن کریں۔"}
 		},
 		"output": {
 			"embedChapters": {"label": "چیپٹرز شامل کریں", "description": "چیپٹر مارکرز کسی بھی جدید پلیئر میں نیویگیٹ کیے جا سکتے ہیں۔"},

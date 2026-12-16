@@ -1905,6 +1905,10 @@ msgctxt "wizard.folder.pictures"
 msgid "Pictures"
 msgstr "ဓာတ်ပုံများ"
 
+msgctxt "wizard.folder.subfolder.autoSorted"
+msgid "Sorted automatically into “{{folder}}”. Turn on a subfolder to pick your own."
+msgstr "“{{folder}}” ထဲသို့ အလိုအလျောက် စီထားပါသည်။ ကိုယ်ပိုင်ဖိုင်တွဲ ရွေးရန် ဖိုင်တွဲခွဲကို ဖွင့်ပါ။"
+
 msgctxt "wizard.folder.subfolder.invalid"
 msgid "Folder name has invalid characters"
 msgstr "ဖိုလ်ဒါနာမည်တွင် မသင့်တော်သောအက္ခရာများပါဝင်သည်"

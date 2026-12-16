@@ -436,7 +436,7 @@
 			"pictures": "Picha",
 			"home": "Nyumbani",
 			"custom": "Maalum…",
-			"subfolder": {"toggle": "Hifadhi ndani ya saraka ndogo", "placeholder": "mfano lo-fi rips", "invalid": "Jina la saraka lina herufi batili"}
+			"subfolder": {"toggle": "Hifadhi ndani ya saraka ndogo", "placeholder": "mfano lo-fi rips", "invalid": "Jina la saraka lina herufi batili", "autoSorted": "Imepangwa kiotomatiki ndani ya “{{folder}}”. Washa folda ndogo ili uchague yako mwenyewe."}
 		},
 		"output": {
 			"embedChapters": {"label": "Ingiza sura", "description": "Alama za sura zinazoweza kuabiriwa katika kichezaji chochote cha kisasa."},

@@ -57,6 +57,11 @@ export const DEFAULTS: {
 // on first launch (Node-only, depends on `node:crypto`). Keeping it out of
 // this factory avoids pulling Node modules into renderer/test bundles that
 // import the defaults helper.
+// Everything Arclio downloads lands inside this one folder under the OS
+// Downloads directory, sorted into per-kind subfolders below it — nothing is
+// written loose into Downloads itself.
+export const APP_DOWNLOAD_FOLDER_NAME = 'Arclio'
+
 export function defaultAppSettings(downloadsDir: string): AppSettings {
 	return {
 		common: {

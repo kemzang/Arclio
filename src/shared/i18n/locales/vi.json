@@ -436,7 +436,7 @@
 			"pictures": "Hình ảnh",
 			"home": "Thư mục gốc",
 			"custom": "Tùy chỉnh…",
-			"subfolder": {"toggle": "Lưu trong thư mục con", "placeholder": "vd. lo-fi rips", "invalid": "Tên thư mục chứa ký tự không hợp lệ"}
+			"subfolder": {"toggle": "Lưu trong thư mục con", "placeholder": "vd. lo-fi rips", "invalid": "Tên thư mục chứa ký tự không hợp lệ", "autoSorted": "Tự động xếp vào “{{folder}}”. Bật thư mục con để tự chọn thư mục."}
 		},
 		"output": {
 			"embedChapters": {"label": "Nhúng chương", "description": "Các mốc chương có thể điều hướng trong mọi trình phát hiện đại."},

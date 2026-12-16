@@ -444,7 +444,7 @@
 			"pictures": "Rasmlar",
 			"home": "Uy",
 			"custom": "Maxsus…",
-			"subfolder": {"toggle": "Papkachaga saqlash", "placeholder": "mas. lo-fi rips", "invalid": "Papka nomida noto'g'ri belgilar bor"}
+			"subfolder": {"toggle": "Papkachaga saqlash", "placeholder": "mas. lo-fi rips", "invalid": "Papka nomida noto'g'ri belgilar bor", "autoSorted": "Avtomatik ravishda “{{folder}}” ichiga saralandi. O‘zingiznikini tanlash uchun quyi jildni yoqing."}
 		},
 		"output": {
 			"embedChapters": {"label": "Boblarni joylashtirish", "description": "Har qanday zamonaviy pleyerda navigatsiya qilinuvchi bob belgilari."},

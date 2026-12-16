@@ -436,7 +436,7 @@
 			"pictures": "ピクチャ",
 			"home": "ホーム",
 			"custom": "カスタム…",
-			"subfolder": {"toggle": "サブフォルダに保存", "placeholder": "例: lo-fi rips", "invalid": "フォルダ名に無効な文字が含まれています"}
+			"subfolder": {"toggle": "サブフォルダに保存", "placeholder": "例: lo-fi rips", "invalid": "フォルダ名に無効な文字が含まれています", "autoSorted": "「{{folder}}」に自動で振り分けられます。自分で選ぶにはサブフォルダをオンにしてください。"}
 		},
 		"output": {
 			"embedChapters": {"label": "チャプターを埋め込む", "description": "現代のプレーヤーでナビゲートできるチャプターマーカー。"},

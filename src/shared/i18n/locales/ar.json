@@ -436,7 +436,7 @@
 			"pictures": "الصور",
 			"home": "الرئيسية",
 			"custom": "مخصص…",
-			"subfolder": {"toggle": "الحفظ داخل مجلد فرعي", "placeholder": "مثل lo-fi rips", "invalid": "اسم المجلد يحتوي على أحرف غير صالحة"}
+			"subfolder": {"toggle": "الحفظ داخل مجلد فرعي", "placeholder": "مثل lo-fi rips", "invalid": "اسم المجلد يحتوي على أحرف غير صالحة", "autoSorted": "تم الترتيب تلقائيًا في «{{folder}}». فعّل مجلدًا فرعيًا لاختيار مجلدك الخاص."}
 		},
 		"output": {
 			"embedChapters": {"label": "تضمين الفصول", "description": "علامات فصول قابلة للتنقل في أي مشغّل حديث."},

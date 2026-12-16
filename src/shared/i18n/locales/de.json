@@ -441,7 +441,7 @@
 			"pictures": "Bilder",
 			"home": "Persönlicher Ordner",
 			"custom": "Benutzerdefiniert…",
-			"subfolder": {"toggle": "In Unterordner speichern", "placeholder": "z. B. lo-fi rips", "invalid": "Ordnername enthält ungültige Zeichen"}
+			"subfolder": {"toggle": "In Unterordner speichern", "placeholder": "z. B. lo-fi rips", "invalid": "Ordnername enthält ungültige Zeichen", "autoSorted": "Automatisch in „{{folder}}“ einsortiert. Aktiviere einen Unterordner, um einen eigenen zu wählen."}
 		},
 		"output": {
 			"embedChapters": {"label": "Kapitel einbetten", "description": "Kapitelmarkierungen, navigierbar in jedem modernen Player."},

@@ -441,7 +441,7 @@
 			"pictures": "Images",
 			"home": "Dossier personnel",
 			"custom": "Personnalisé…",
-			"subfolder": {"toggle": "Enregistrer dans un sous-dossier", "placeholder": "ex. lo-fi rips", "invalid": "Le nom contient des caractères invalides"}
+			"subfolder": {"toggle": "Enregistrer dans un sous-dossier", "placeholder": "ex. lo-fi rips", "invalid": "Le nom contient des caractères invalides", "autoSorted": "Rangé automatiquement dans « {{folder}} ». Activez un sous-dossier pour choisir le vôtre."}
 		},
 		"output": {
 			"embedChapters": {"label": "Intégrer les chapitres", "description": "Marqueurs de chapitres navigables dans tout lecteur moderne."},
