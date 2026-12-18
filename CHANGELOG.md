@@ -14,6 +14,24 @@ _Nothing yet._
 
 ---
 
+## 0.5.2
+
+Downloads are tidy again, and a paused download now survives closing the app.
+
+## Highlights
+
+### A Sorted Download Folder
+
+- Everything Arclio downloads now lands in one `Arclio` folder inside your Downloads, instead of loose in Downloads itself. An install still saving to the bare Downloads folder is moved there once; a folder you picked yourself is left alone.
+- Each download profile files into its own subfolder again (`Balanced 720p`, `Audio only`, `Full HD 1080p`…), so the folder stays sorted by kind.
+- A download you set up by hand in the wizard is filed next to the matching profile's folder — audio into `Audio only`, a 1080p video into `Full HD 1080p` — and the save step tells you where it is going. Turn on a subfolder to choose your own, or pick another folder to save exactly there.
+
+### Fixes
+
+- Resuming a paused download after restarting Arclio cancelled it instantly and deleted what had already been downloaded. It now picks up where it left off.
+
+---
+
 ## 0.5.1
 
 A small follow-up to 0.5.0: the manual "Sync now" button and the post-download-batch upsell notification are temporarily hidden while payment processing is being finalized. Account connection, pairing, and everything else from 0.5.0 are unchanged.
