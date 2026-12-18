@@ -136,8 +136,21 @@ export function queueCardByTitle(page: Page, title: string): Locator {
 	return page.locator('[data-testid^="queue-manager-row-"]').filter({hasText: title}).first()
 }
 
+/** Toolbar actions the queue manager applies to the selected rows. */
+export type QueueRowAction = 'pause' | 'resume' | 'pull-now' | 'cancel' | 'retry'
+
+// The queue manager has no per-row buttons: a click selects one row (replacing
+// any selection), then the toolbar action applies to it.
+export async function runQueueRowAction(page: Page, title: string, action: QueueRowAction): Promise<void> {
+	const row = queueCardByTitle(page, title)
+	await row.getByTestId('queue-title').click()
+	await expect(row).toHaveAttribute('aria-selected', 'true')
+	await page.getByTestId(`queue-action-${action}`).click()
+}
+
 export async function openQueueTab(page: Page): Promise<void> {
-	await page.getByRole('tab', {name: /^queue/i}).click()
+	// By test id, not label: the tab is captioned "Downloads" and its copy moves.
+	await page.locator('[data-testid="profiles-tab-queue"]').click()
 	await expect(page.locator('[data-testid="queue-manager-tab"]')).toBeVisible()
 }
 

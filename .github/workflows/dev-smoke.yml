@@ -30,7 +30,10 @@ jobs:
             label: windows
           - os: macos-latest
             label: macos-arm64
-          - os: ubuntu-latest
+          # Pinned: ubuntu-latest moved to 26.04, where this Playwright version
+          # cannot install its Chromium ("does not support chromium on
+          # ubuntu26.04-x64"). Drop the pin once Playwright supports 26.04.
+          - os: ubuntu-24.04
             label: linux
 
     steps:

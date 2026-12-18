@@ -737,8 +737,9 @@ export class QueueService extends EventEmitter {
 				this.commit({kind: 'event', itemId, evt: {kind: 'failed', error: {kind: 'unknown', raw: result.error.message}, resumeContext: resumeContextForImmediateFailure}})
 				return fail(result.error)
 			}
+			// Compare to the pre-start snapshot, not `pending`: a cross-restart resume starts from `paused-active`.
 			const currentItem = this.findItem(itemId)
-			if (!currentItem || currentItem.status !== QUEUE_STATUS.pending) {
+			if (!currentItem || currentItem.status !== item.status) {
 				await this.downloadService.cancel(result.data.job.id)
 				return ok(undefined)
 			}

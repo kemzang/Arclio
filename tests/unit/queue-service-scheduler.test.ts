@@ -892,6 +892,26 @@ describe('QueueService — two-lane heavy scenarios', () => {
 		expect(snap.find(i => i.id === 'b')?.tempDir).toBe('/tmp/b')
 	})
 
+	it('regression: resume() after an app restart keeps the fresh job running instead of cancelling it and deleting its .part files', async () => {
+		const {qs, ds} = makeServiceCeiling(1, 4)
+		jobMock(ds)
+		// After a restart DownloadService has no record of the job that was paused.
+		ds.resume.mockResolvedValue(ok({resumed: false}))
+		const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'arclio-resume-restart-'))
+
+		qs.add([makeItem({id: 'a', status: 'paused-active', lane: 'normal', lastJobId: 'job-before-restart', tempDir})])
+		await qs.resume('a')
+		await flushMicrotasks()
+
+		expect(ds.start).toHaveBeenCalledTimes(1)
+		expect(ds.start.mock.calls[0]?.[0]).toMatchObject({tempDir})
+		// The fresh job must not be torn down because the row was still
+		// paused-active (not pending) when it started.
+		expect(ds.cancel).not.toHaveBeenCalled()
+		expect(qs.snapshot()[0]).toMatchObject({status: 'running', lastJobId: 'job-1'})
+		await fs.rm(tempDir, {recursive: true, force: true})
+	})
+
 	it('regression: multi-select applySelectionAction("resume", …) over paused-active items respects the cap', async () => {
 		const {qs, ds} = makeServiceCeiling(1, 4)
 		ds.resume.mockResolvedValue(ok({resumed: true}))

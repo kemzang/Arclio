@@ -24,7 +24,7 @@ describe('dev smoke workflow', () => {
 		expect(workflow).toContain('label: windows')
 		expect(workflow).toContain('os: macos-latest')
 		expect(workflow).toContain('label: macos-arm64')
-		expect(workflow).toContain('os: ubuntu-latest')
+		expect(workflow).toContain('os: ubuntu-24.04')
 		expect(workflow).toContain('label: linux')
 		expect(workflow).toContain('node-version-file: .node-version')
 		expect(workflow).toContain('bun-version: ${{ env.BUN_VERSION }}')

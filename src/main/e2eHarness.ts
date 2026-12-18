@@ -22,6 +22,9 @@ export interface E2eHarnessMode {
 	disableUpdater: boolean
 	allowClipboardWatch: boolean
 	useMockTokenProvider: boolean
+	// Downloading requires a connected account; the harness starts already
+	// paired (in memory, offline) so download workflows are not gated.
+	fixtureAccount: boolean
 	commandLineSwitches: readonly string[]
 	applyAppSettingsDefaults: (defaults: AppSettings) => AppSettings
 	applySpawnEnv: (env: NodeJS.ProcessEnv) => NodeJS.ProcessEnv
@@ -63,7 +66,19 @@ function validatePluginRoot(pluginRoot: string | undefined): string {
 
 export function resolveE2eHarnessMode(env: NodeJS.ProcessEnv = process.env, gate: HarnessGate): E2eHarnessMode {
 	if (!isE2eHarnessEnabled(env, gate)) {
-		return {enabled: false, disableAnalytics: false, disableUpdater: false, allowClipboardWatch: true, useMockTokenProvider: false, commandLineSwitches: [], applyAppSettingsDefaults: defaults => defaults, applySpawnEnv: baseEnv => ({...baseEnv}), ytDlpArgs: () => [], downloadRetryPolicy: undefined}
+		return {
+			enabled: false,
+			disableAnalytics: false,
+			disableUpdater: false,
+			allowClipboardWatch: true,
+			useMockTokenProvider: false,
+			fixtureAccount: false,
+			commandLineSwitches: [],
+			applyAppSettingsDefaults: defaults => defaults,
+			applySpawnEnv: baseEnv => ({...baseEnv}),
+			ytDlpArgs: () => [],
+			downloadRetryPolicy: undefined
+		}
 	}
 
 	const pluginRoot = validatePluginRoot(env.ARCLIO_E2E_YTDLP_PLUGIN_DIR)
@@ -79,6 +94,7 @@ export function resolveE2eHarnessMode(env: NodeJS.ProcessEnv = process.env, gate
 		disableUpdater: true,
 		allowClipboardWatch,
 		useMockTokenProvider: true,
+		fixtureAccount: true,
 		commandLineSwitches: E2E_COMMAND_LINE_SWITCHES,
 		applyAppSettingsDefaults: defaults => applyE2eAppSettingsDefaults(defaults, allowClipboardWatch),
 		applySpawnEnv: baseEnv => applyProxyEnv(baseEnv, denyProxyUrl),

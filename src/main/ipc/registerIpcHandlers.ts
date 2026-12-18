@@ -47,6 +47,7 @@ import {createMediaRepository} from '@main/db/repositories/mediaRepository.js'
 import {createTagRepository} from '@main/db/repositories/tagRepository.js'
 import {createCollectionRepository} from '@main/db/repositories/collectionRepository.js'
 import {AccountStore} from '@main/stores/AccountStore.js'
+import {E2eAccountStore, offlineFetch} from '@main/stores/E2eAccountStore.js'
 import {AccountService} from '@main/services/AccountService.js'
 
 export interface IpcDependencies {
@@ -62,6 +63,8 @@ export interface IpcDependencies {
 	playlistManifestStore: PlaylistManifestStore
 	graphicsPolicyProvider: () => Promise<GraphicsPolicy>
 	libraryDb: DrizzleDatabase
+	/** E2E harness only: start with an offline, already-paired fixture account. */
+	e2eFixtureAccount?: boolean
 }
 
 let activeDownloadBridge: DownloadEventBridge | null = null
@@ -70,7 +73,7 @@ let activeProbeBridge: ProbeEventBridge | null = null
 let activeTranscriptionBridge: TranscriptionEventBridge | null = null
 
 export function registerIpcHandlers(deps: IpcDependencies): void {
-	const {mainWindow, downloadService, probeService, settingsStore, queueService, binaryManager, tokenService, languageRef, clipboardWatcher, playlistManifestStore, graphicsPolicyProvider, libraryDb} = deps
+	const {mainWindow, downloadService, probeService, settingsStore, queueService, binaryManager, tokenService, languageRef, clipboardWatcher, playlistManifestStore, graphicsPolicyProvider, libraryDb, e2eFixtureAccount = false} = deps
 
 	const warmupService = new WarmupService({binaryManager, tokenService, window: mainWindow})
 	const metadataService = new MetadataService(libraryDb, binaryManager)
@@ -81,12 +84,13 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
 	const archiveService = new ArchiveService()
 	// One store shared by both services: the account owns the credentials and the
 	// sync cursor, and both must be cleared together on disconnect.
-	const accountStore = new AccountStore()
-	const accountService = new AccountService({store: accountStore})
+	const accountStore = e2eFixtureAccount ? new E2eAccountStore() : new AccountStore()
+	const accountService = e2eFixtureAccount ? new AccountService({store: accountStore, fetch: offlineFetch}) : new AccountService({store: accountStore})
 	const syncScheduler = new SyncScheduler(new SyncService(createMediaRepository(libraryDb), accountStore, undefined, createTagRepository(libraryDb), createCollectionRepository(libraryDb)))
 	// Started only once an account exists: an unpaired app must not wake up every
 	// 15 minutes to discover it has nothing to do.
-	if (accountService.status().connected) {
+	// The E2E fixture account is offline by design: never sync it against the server.
+	if (accountService.status().connected && !e2eFixtureAccount) {
 		syncScheduler.start()
 		// Otherwise plan/tier/quota stay whatever they were the instant this
 		// process started (undefined, on every cold launch) until the next

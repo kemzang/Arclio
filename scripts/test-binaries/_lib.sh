@@ -50,10 +50,18 @@ sha_for_asset() {
 
 # extract zip into dir
 # usage: extract_zip ZIP DIR
+# Falls back to Python's zipfile where `unzip` is absent — GitHub's Windows
+# runners stopped shipping it in Git Bash. Python is on every hosted runner.
 extract_zip() {
   local zip="$1" dir="$2"
   mkdir -p "$dir"
-  unzip -q -o "$zip" -d "$dir" || return 1
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -q -o "$zip" -d "$dir" || return 1
+    return 0
+  fi
+  local py
+  py=$(command -v python3 || command -v python) || { echo "extract_zip: neither unzip nor python is available" >&2; return 1; }
+  "$py" -m zipfile -e "$zip" "$dir" || return 1
 }
 
 # extract tar.xz into dir

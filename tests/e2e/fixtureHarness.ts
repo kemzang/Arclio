@@ -34,6 +34,9 @@ export interface FixtureServerBehavior {
 	metadataDelayMs?: number | Record<string, number>
 	metadataFailureIds?: readonly string[]
 	mediaSlowIds?: readonly string[]
+	/** Bytes a slow media response sends per 75 ms tick (default 8 KiB). Lower it
+	 *  when a scenario must act on a download while it is still running. */
+	mediaSlowBytesPerTick?: number
 	mediaFailureIds?: readonly string[]
 	mediaFailuresBeforeSuccess?: Record<string, number>
 	mediaFormatFailuresBeforeSuccess?: Record<string, number>
@@ -59,6 +62,7 @@ interface NormalizedFixtureBehavior {
 	metadataDelayMs: number | Record<string, number>
 	metadataFailureIds: Set<string>
 	mediaSlowIds: Set<string>
+	mediaSlowBytesPerTick: number
 	mediaFailureIds: Set<string>
 	mediaFailuresBeforeSuccess: Map<string, number>
 	mediaFormatFailuresBeforeSuccess: Map<string, number>
@@ -183,7 +187,7 @@ function delay(ms: number): Promise<void> {
 	return new Promise(resolve => setTimeout(resolve, ms))
 }
 
-function streamSlowly(res: http.ServerResponse, body: Buffer): void {
+function streamSlowly(res: http.ServerResponse, body: Buffer, bytesPerTick: number): void {
 	let offset = 0
 	const timer = setInterval(() => {
 		if (offset >= body.length) {
@@ -191,14 +195,14 @@ function streamSlowly(res: http.ServerResponse, body: Buffer): void {
 			res.end()
 			return
 		}
-		const next = Math.min(offset + 8_192, body.length)
+		const next = Math.min(offset + bytesPerTick, body.length)
 		res.write(body.subarray(offset, next))
 		offset = next
 	}, 75)
 	res.on('close', () => clearInterval(timer))
 }
 
-function serveBuffer(req: http.IncomingMessage, res: http.ServerResponse, body: Buffer, contentType: string, slow: boolean): void {
+function serveBuffer(req: http.IncomingMessage, res: http.ServerResponse, body: Buffer, contentType: string, slow: boolean, slowBytesPerTick = 8_192): void {
 	const range = parseRange(req.headers.range, body.length)
 	const start = range?.start ?? 0
 	const end = range?.end ?? body.length - 1
@@ -215,7 +219,7 @@ function serveBuffer(req: http.IncomingMessage, res: http.ServerResponse, body: 
 		return
 	}
 	if (slow) {
-		streamSlowly(res, chunk)
+		streamSlowly(res, chunk, slowBytesPerTick)
 		return
 	}
 	res.end(chunk)
@@ -249,6 +253,7 @@ function normalizeBehavior(input: FixtureServerBehavior = {}): NormalizedFixture
 		metadataDelayMs: input.metadataDelayMs ?? 0,
 		metadataFailureIds: new Set(input.metadataFailureIds ?? []),
 		mediaSlowIds: new Set(input.mediaSlowIds ?? []),
+		mediaSlowBytesPerTick: input.mediaSlowBytesPerTick ?? 8_192,
 		mediaFailureIds: new Set(input.mediaFailureIds ?? []),
 		mediaFailuresBeforeSuccess: new Map(Object.entries(input.mediaFailuresBeforeSuccess ?? {})),
 		mediaFormatFailuresBeforeSuccess: new Map(Object.entries(input.mediaFormatFailuresBeforeSuccess ?? {})),
@@ -340,7 +345,7 @@ export async function startFixtureServer(initialBehavior: FixtureServerBehavior 
 					return
 				}
 				record({kind: 'media', videoId, formatId, method, status: 200, at: Date.now()})
-				serveBuffer(req, res, body, contentType, formatId === 'slow' || behavior.mediaSlowIds.has(videoId))
+				serveBuffer(req, res, body, contentType, formatId === 'slow' || behavior.mediaSlowIds.has(videoId), behavior.mediaSlowBytesPerTick)
 				return
 			}
 			const thumbMatch = /^\/thumbnails\/([^/]+)\.jpg$/.exec(requestUrl.pathname)
@@ -529,6 +534,8 @@ export function buildFixtureElectronEnv(input: {userDataDir: string; fixtureServ
 	return env
 }
 
+const APP_VERSION: string = (JSON.parse(fs.readFileSync(path.join(process.cwd(), 'package.json'), 'utf8')) as {version: string}).version
+
 export function writeE2eSettings(userDataDir: string, outputDir: string, configure?: (settings: AppSettings) => void): void {
 	fs.mkdirSync(userDataDir, {recursive: true})
 	const settings = defaultAppSettings(outputDir)
@@ -544,6 +551,10 @@ export function writeE2eSettings(userDataDir: string, outputDir: string, configu
 	settings.common.writeThumbnail = false
 	settings.common.firstRunCompleted = true
 	settings.common.launchCount = 3
+	// A returning user (launchCount > 1) who has not seen this version's notes
+	// gets the What's New dialog, which covers the app and swallows every click.
+	// Mark the running version as already shown so workflows start unobstructed.
+	settings.common.lastReleaseNotesVersionShown = APP_VERSION
 	configure?.(settings)
 	fs.writeFileSync(path.join(userDataDir, 'settings.json'), JSON.stringify(settings), 'utf8')
 }

@@ -81,6 +81,12 @@ describe('resolveE2eHarnessMode', () => {
 		expect(spawnEnv.NO_PROXY).toBe('127.0.0.1,localhost,::1')
 	})
 
+	it('connects a fixture account in E2E so download workflows are not gated, and never outside it', () => {
+		expect(resolveE2eHarnessMode({ARCLIO_E2E_YTDLP_PLUGIN_DIR: '/tmp/anything'}, {isPackaged: false}).fixtureAccount).toBe(false)
+		expect(resolveE2eHarnessMode({ARCLIO_E2E: '1', ARCLIO_E2E_YTDLP_PLUGIN_DIR: '/tmp/anything'}, {isPackaged: true}).fixtureAccount).toBe(false)
+		expect(resolveE2eHarnessMode({ARCLIO_E2E: '1', ARCLIO_E2E_YTDLP_PLUGIN_DIR: makePluginRoot()}, {isPackaged: false}).fixtureAccount).toBe(true)
+	})
+
 	it('keeps clipboard watching disabled in E2E unless explicitly opted in', () => {
 		const root = makePluginRoot()
 		const disabled = resolveE2eHarnessMode({ARCLIO_E2E: '1', ARCLIO_E2E_YTDLP_PLUGIN_DIR: root}, {isPackaged: false})
